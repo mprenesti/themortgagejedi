@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/calculator",
     "/tools/affordability",
     "/tools/rent-vs-buy",
+    "/tools/dscr-calculator",
     "/tools/checklist",
     "/resources/blog",
     "/resources/first-time-buyer-guide",

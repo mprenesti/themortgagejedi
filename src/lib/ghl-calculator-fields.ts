@@ -113,6 +113,8 @@ export async function calculatorCustomFields(
 
     const fields: GhlCustomField[] = [];
     for (const key of CALCULATOR_GHL_FIELD_KEYS) {
+      const value = values[key];
+      if (!value) continue;
       const lookupId = ids?.get(normalizeFieldKey(key));
       const id = lookupId || envFieldId(key, env);
       if (!id) {
@@ -122,7 +124,7 @@ export async function calculatorCustomFields(
         );
         continue;
       }
-      fields.push({ id, field_value: values[key] });
+      fields.push({ id, field_value: value });
     }
     return fields;
   } catch {

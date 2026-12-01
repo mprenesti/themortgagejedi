@@ -9,15 +9,20 @@ import { getLeadSourceAuto } from "@/lib/attribution";
 import { trackGenerateLead } from "@/lib/analytics";
 import { SITE } from "@/lib/constants";
 import type { CalculatorEmailSnapshot } from "@/lib/calculator-email";
-import { CALCULATOR_EMAIL_TAG } from "@/lib/calculator-email";
+import {
+  CALCULATOR_EMAIL_TAG,
+  DSCR_CALCULATOR_EMAIL_TAG,
+} from "@/lib/calculator-email";
 
 const DISCLAIMER =
   "These are estimates for educational purposes only, not a loan offer, a Loan Estimate, or a commitment to lend. Actual rates, payments, and eligibility depend on your financial situation and loan program.";
 
 export default function CalculatorEmailCapture({
   snapshot,
+  leadTag = CALCULATOR_EMAIL_TAG,
 }: {
   snapshot: CalculatorEmailSnapshot;
+  leadTag?: typeof CALCULATOR_EMAIL_TAG | typeof DSCR_CALCULATOR_EMAIL_TAG;
 }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -75,7 +80,7 @@ export default function CalculatorEmailCapture({
           lead_source: leadSource || undefined,
           lead_source_detail: leadSourceDetail || undefined,
           lead_source_auto: getLeadSourceAuto(),
-          calculator: snapshot,
+          calculator: { ...snapshot, leadTag },
         }),
       });
       const json = (await res.json().catch(() => null)) as {
@@ -83,7 +88,7 @@ export default function CalculatorEmailCapture({
         error?: string;
       } | null;
       if (res.ok && json?.success === true) {
-        trackGenerateLead(snapshot.calculatorName, CALCULATOR_EMAIL_TAG);
+        trackGenerateLead(snapshot.calculatorName, leadTag);
         setStatus("success");
       } else {
         setStatus("error");
