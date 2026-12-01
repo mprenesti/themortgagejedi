@@ -11,7 +11,13 @@ export const metadata: Metadata = {
     `Purchase, refinance, investor, home equity, self-employed, and specialty loan programs. With ${SITE.experienceYears} years of experience, Mike Prenesti finds the right fit for your situation.`,
 };
 
-type Program = { name: string; desc: string; bold?: boolean };
+type Program = {
+  name: string;
+  desc: string;
+  bold?: boolean;
+  href?: string;
+  cta?: string;
+};
 type LoanSection = {
   id: string;
   title: string;
@@ -90,6 +96,8 @@ const sections: LoanSection[] = [
         name: "DSCR Loans",
         desc: "Qualify based on property rental income alone. No personal income verification required.",
         bold: true,
+        href: "/tools/dscr-calculator",
+        cta: "Run your DSCR numbers",
       },
       {
         name: "Bank Statement Loans",
@@ -246,6 +254,14 @@ export default function LoanOptionsPage() {
                       <span className="mt-1 block text-sm text-gray-light">
                         {p.desc}
                       </span>
+                    ) : null}
+                    {p.href && p.cta ? (
+                      <Link
+                        href={p.href}
+                        className="mt-2 inline-block text-sm font-semibold text-gold underline hover:text-white"
+                      >
+                        {p.cta}
+                      </Link>
                     ) : null}
                   </li>
                 ))}

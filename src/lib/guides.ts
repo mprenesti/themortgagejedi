@@ -240,6 +240,8 @@ export const GUIDES: Guide[] = [
           "DSCR stands for Debt Service Coverage Ratio. The loan qualifies on the property rental income, not your personal income.",
           "If the rent covers the payment, you can usually qualify. No pay stubs, no tax returns, and no cap on how many properties you own.",
         ],
+        relatedHref: "/tools/dscr-calculator",
+        relatedLabel: "Run your DSCR numbers",
       },
       {
         id: "other-options",

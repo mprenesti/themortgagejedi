@@ -7,6 +7,7 @@ import {
 } from "@/lib/ghl-lead-source";
 import {
   CALCULATOR_EMAIL_TAG,
+  DSCR_CALCULATOR_EMAIL_TAG,
   calculatorDisplayFields,
 } from "@/lib/calculator-email";
 import { calculatorCustomFields } from "@/lib/ghl-calculator-fields";
@@ -29,6 +30,14 @@ const snapshotSchema = z.object({
   monthlyInsurance: z.number().finite().min(0).max(1_000_000),
   monthlyPmi: z.number().finite().min(0).max(1_000_000).nullable(),
   monthlyTotal: z.number().finite().min(0).max(1_000_000),
+  monthlyRent: z.number().finite().min(0).max(1_000_000).optional(),
+  monthlyHoa: z.number().finite().min(0).max(1_000_000).optional(),
+  dscr: z.number().finite().min(0).max(100).optional(),
+  monthlyCashFlow: z.number().finite().min(-1_000_000).max(1_000_000).optional(),
+  paymentType: z.enum(["pi", "io"]).optional(),
+  leadTag: z
+    .enum([CALCULATOR_EMAIL_TAG, DSCR_CALCULATOR_EMAIL_TAG])
+    .optional(),
 });
 
 const bodySchema = z.object({
@@ -70,12 +79,41 @@ function calculatorNote(
   },
 ) {
   const display = calculatorDisplayFields(calc);
+  const tag = calc.leadTag ?? CALCULATOR_EMAIL_TAG;
+  const paymentTypeLabel =
+    calc.paymentType === "io"
+      ? "Interest only"
+      : calc.paymentType === "pi"
+        ? "Principal and interest"
+        : undefined;
   const pmiLine =
     calc.monthlyPmi === null
       ? "PMI (monthly): not shown on this calculator"
       : `PMI (monthly): ${formatCurrency(calc.monthlyPmi)}`;
+  const dscrLines =
+    tag === DSCR_CALCULATOR_EMAIL_TAG
+      ? [
+          paymentTypeLabel ? `Payment type: ${paymentTypeLabel}` : "",
+          calc.monthlyRent !== undefined
+            ? `Monthly rent: ${formatCurrency(calc.monthlyRent)}`
+            : "",
+          calc.monthlyHoa !== undefined
+            ? `Monthly HOA: ${formatCurrency(calc.monthlyHoa)}`
+            : "",
+          `PITIA: ${display["contact.calc_total_monthly_payment"]}`,
+          calc.dscr !== undefined && Number.isFinite(calc.dscr)
+            ? `DSCR: ${calc.dscr.toFixed(2)}`
+            : "",
+          calc.monthlyCashFlow !== undefined
+            ? `Monthly cash flow: ${formatCurrency(calc.monthlyCashFlow)}`
+            : "",
+        ].filter(Boolean)
+      : [
+          pmiLine,
+          `Estimated total monthly payment: ${display["contact.calc_total_monthly_payment"]}`,
+        ];
   return [
-    `Calculator email request (${CALCULATOR_EMAIL_TAG})`,
+    `Calculator email request (${tag})`,
     `Calculator: ${calc.calculatorName}`,
     `Home price: ${display["contact.calc_home_price"]}`,
     `Down payment: ${display["contact.calc_down_payment"]}`,
@@ -85,8 +123,7 @@ function calculatorNote(
     `Estimated monthly principal and interest: ${display["contact.calc_monthly_pi"]}`,
     `Property tax (monthly): ${display["contact.calc_monthly_tax"]}`,
     `Insurance (monthly): ${display["contact.calc_monthly_insurance"]}`,
-    pmiLine,
-    `Estimated total monthly payment: ${display["contact.calc_total_monthly_payment"]}`,
+    ...dscrLines,
     "Consent: Yes",
     "",
     leadSourceNote(leadSourceData),
@@ -166,7 +203,7 @@ export async function POST(request: Request) {
         email: body.email,
         phone,
         source: "themortgagejedi.com",
-        tags: ["Website Lead", CALCULATOR_EMAIL_TAG],
+        tags: ["Website Lead", body.calculator.leadTag ?? CALCULATOR_EMAIL_TAG],
         customFields,
       });
 

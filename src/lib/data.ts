@@ -75,6 +75,7 @@ export const NAV_LINKS: NavLink[] = [
       { label: "Mortgage Calculator", href: "/tools/calculator" },
       { label: "Affordability Calculator", href: "/tools/affordability" },
       { label: "Rent vs Buy", href: "/tools/rent-vs-buy" },
+      { label: "DSCR Calculator", href: "/tools/dscr-calculator" },
       { label: "Pre-Approval Checklist", href: "/tools/checklist" },
       { label: "Second Opinion", href: "/second-opinion" },
       { label: "Home Value", href: "/home-value" },
@@ -248,6 +249,29 @@ export const HOME_FAQS: FAQ[] = [
   {
     q: "How is your approach different from other loan officers?",
     a: "I don't lead with how much you qualify for. I lead with payment comfort. I ask what you want your monthly payment to be before we ever talk numbers. That one shift changes everything.",
+  },
+];
+
+export const DSCR_FAQS: FAQ[] = [
+  {
+    q: "What is DSCR on an investment property?",
+    a: "DSCR is the debt service coverage ratio. This calculator divides monthly rent by PITIA, which is the monthly principal and interest or interest-only payment plus taxes, insurance, and HOA. A ratio above 1.00 means rent covers that payment.",
+  },
+  {
+    q: "Why do DSCR lenders use rental income instead of my personal income?",
+    a: "The property is the qualifying story. If the rent supports the payment, the file can move without using W-2s or tax returns the way a conventional loan would. That is useful when personal income is complex or you already hold other properties.",
+  },
+  {
+    q: "What DSCR should I be aiming for?",
+    a: "Many lenders look for rent to cover the payment, and a ratio at or above 1.25 is often treated as a stronger file. A ratio between 1.00 and 1.24 can still be workable depending on LTV and rate. The calculator shows where your numbers land. Guidelines vary by lender.",
+  },
+  {
+    q: "How can I improve my DSCR?",
+    a: "Raise rent if the market or lease supports it, put more down, use a longer term or interest-only payment, or use accurate taxes and insurance if the current figures are high. Small changes in those inputs can move the ratio.",
+  },
+  {
+    q: "Can I use this calculator for a refinance?",
+    a: "Yes. Enter the current value as the price, your planned down payment or remaining equity as the down payment, and the rent you collect or expect. The same PITIA and DSCR math applies to a refinance as a purchase.",
   },
 ];
 
