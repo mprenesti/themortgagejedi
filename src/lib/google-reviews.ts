@@ -60,6 +60,15 @@ function rawPlaceId(placeId: string): string {
   return placeId.startsWith("places/") ? placeId.slice("places/".length) : placeId;
 }
 
+/** "November 2026", in Las Vegas time. */
+function formatMonthYear(epochMs: number): string {
+  return new Date(epochMs).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Los_Angeles",
+  });
+}
+
 function mapReview(input: {
   quote: string;
   name: string;
@@ -74,9 +83,7 @@ function mapReview(input: {
   return {
     quote: input.quote,
     name: input.name,
-    date: publishedAt
-      ? new Date(publishedAt).getUTCFullYear().toString()
-      : undefined,
+    date: publishedAt ? formatMonthYear(publishedAt) : undefined,
     rating: input.rating,
     source: "google",
     publishedAt,

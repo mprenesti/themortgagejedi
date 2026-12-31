@@ -94,6 +94,7 @@ export const SECONDARY_NAV_LINKS = NAV_LINKS.filter((link) => link.row === 2);
 export type Testimonial = {
   quote: string;
   name: string;
+  /** "November 2026", or just "2025" when the month isn't known. */
   date?: string;
   rating?: number; // 1-5 only when the client gave that rating. Omit to show no stars.
   source?: "google"; // only set on reviews pulled from Google
@@ -108,7 +109,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "Mike kept me informed of all my options for the best possible financial situation in my home buying journey. It was a pleasure to work with him and his team.",
     name: "Tara Kleutsch",
-    date: "2025",
+    date: "March 2023",
   },
   {
     quote:
@@ -162,36 +163,36 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "Today I was able to close on my 1st ever home purchase. I had only a handful of knowledge in regards to what it takes to own a property, but after working with Mike I am happy to say I am a lot more knowledgeable than I ever thought I would be. Mike did a wonderful job answering all my questions in a timely manner and working with me even though I'm on a graveyard shift. If it wasn't for him, I don't think this process could have gone as smooth as it did. I am very grateful.",
     name: "Tiáuna Krieger",
-    date: "2026",
+    date: "August 2026",
   },
   {
     quote:
       "Great experience from start to finish. Mike was knowledgeable and responsive throughout the entire process. I always felt like a top priority. If you want a smooth and stress-free mortgage experience, look no further. Highly recommended!",
     name: "David",
-    date: "2026",
+    date: "June 2026",
   },
   {
     quote:
       "Very helpful and easy to deal with helping me with a lot of stuff that I didn't know.",
     name: "Suren Karagozyan",
-    date: "2026",
+    date: "May 2026",
   },
   {
     quote:
       "I don't normally write reviews, but Mike is absolutely the best! He made my home buying experience so stress-free. He asks all the hard questions upfront during pre-approval, so when you find a house, you can move fast. We actually closed early because of this! I also got to work with Suzanne for my loan processing and absolutely adored her. Love Mike and his team!",
     name: "Holly Gutierrez",
-    date: "2026",
+    date: "May 2026",
   },
   {
     quote:
       "will get you the best rate on a mortgage across the state of Nevada! Thanks for all your legwork Mike!",
     name: "Ty",
-    date: "2026",
+    date: "November 2026",
   },
   {
     quote: "Great guy. The force is strong and followed the Jedi Code.",
     name: "Frank Galizia",
-    date: "2026",
+    date: "March 2026",
   },
   {
     quote:
@@ -203,7 +204,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "Just wanted to say I made a good decision going with Mike Prenesti as my loan officer. I looked him up and had a good feeling about him, and he didn't let me down. He's always there for me when I need an answer. That made my stress a lot less.",
     name: "Young Kim",
-    date: "2026",
+    date: "January 2026",
   },
   {
     quote:

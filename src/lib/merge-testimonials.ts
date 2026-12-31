@@ -54,17 +54,20 @@ function reviewTime(t: Testimonial): number {
   if (typeof t.publishedAt === "number" && !Number.isNaN(t.publishedAt)) {
     return t.publishedAt;
   }
-  const year = Number(t.date);
-  if (year) return Date.UTC(year, 0, 1);
-  return 0;
+  if (!t.date) return 0;
+  // Year only: just before January 1, so it lands after every review from
+  // that year whose month is known.
+  if (/^\d{4}$/.test(t.date)) return Date.UTC(Number(t.date), 0, 1) - 1;
+  // Month and year: the 1st of that month.
+  const time = Date.parse(`1 ${t.date} UTC`);
+  return Number.isNaN(time) ? 0 : time;
 }
 
 /**
  * Drop hardcoded quotes that duplicate a Google review (Jaccard ≥ 0.6),
  * keep the Google copy, then sort the merged list newest-first by review
- * time. Year-only hardcoded dates count as Jan 1 of that year so dated
- * Google reviews in the same year stay ahead of them. Does not mutate
- * `hardcoded`.
+ * time. Hardcoded dates count as the 1st of their month, and year-only dates
+ * sort after every dated review from that year. Does not mutate `hardcoded`.
  */
 export function mergeTestimonials(
   hardcoded: readonly Testimonial[],
