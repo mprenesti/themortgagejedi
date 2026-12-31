@@ -184,7 +184,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Mike helped me get the best rate on my mortgage and was easy to work with.",
+      "will get you the best rate on a mortgage across the state of Nevada! Thanks for all your legwork Mike!",
     name: "Ty",
     date: "2026",
   },

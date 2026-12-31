@@ -14,6 +14,16 @@ import {
 export const PINNED_GOOGLE_REVIEWS: Testimonial[] = [
   {
     quote:
+      "Application process: Quick and easy. Ease of reaching staff: Very easy.",
+    name: "Mark Childs",
+    date: "December 2026",
+    rating: 5,
+    source: "google",
+    // Google showed "3 weeks ago" on Dec 31, 2026, so the day is approximate.
+    publishedAt: Date.UTC(2026, 11, 10),
+  },
+  {
+    quote:
       "Mike is so great to work with! Second time we've used him and he delivered fast results both times. He's quick to respond to all messages and super knowledgeable. Highly recommend him and his team!",
     name: "Leticia Davidson",
     date: "November 2026",
